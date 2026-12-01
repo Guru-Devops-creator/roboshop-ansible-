@@ -11,9 +11,10 @@
       state: present
 
    - name: enable and start mysql
-     service: mysqld
-     state: started
-     enabled: yes 
+     service: 
+      name: mysqld
+      state: started
+      enabled: yes 
 
    - name: setup mysql root password    
      ansible.mysql.mysql_user:
