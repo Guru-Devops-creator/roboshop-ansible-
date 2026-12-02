@@ -1,0 +1,8 @@
+- name: configure catalogue server 
+  hosts: catalogue
+  become: yes
+  tasks: 
+   - name: disable default noejs
+     command: dnf module disable nodejs -y
+  
+   - name: 
