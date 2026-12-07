@@ -11,3 +11,59 @@
        - maven
        - java-25-openjdk-devel
       state: present 
+
+   - name: find java25 path 
+     shell: readlink -f $(ls /usr/lib/jvm/java-25-openjdk*/bin/java |head -1)
+     register: java25
+
+   - name: print jdk path 
+     debug:
+      msg: {{ java25 }}
+
+   - name: make java25 as default 
+     command: alternatives --set java {{ java25.stdout }}
+
+   - name: set JAVA_HOME
+     copy:
+      content: "export JAVA_HOME= {{ java25.stdout | dirname | dirname }}"
+      dest: /etc/profile.d/java.sh 
+  
+   - name: Create system user 
+     user:
+      name: roboshop
+      system: true #by default it is true only 
+      create_home: false 
+      home: /app
+      shell: /sbin/nologin
+      comment: roboshop system user 
+
+   - name: remve existing app directory
+     file:
+      path: /app
+      state: absent
+
+   - name: remove shipping zip
+     file:
+      path: /tmp/shipping.zip
+      state: absent 
+     
+   - name: create app directory if does not exist 
+     file:
+      name: /app
+      state: directory
+
+   - name: download shipping app code 
+     get_url: 
+       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip
+       dest: /tmp/shipping.zip
+
+   - name: unzip shipping app code 
+     unarchive:
+       src: /tmp/shipping.zip
+       dest: /app 
+       remote_src: yes 
+
+   - name: install dependecies
+     command: mvn clean package 
+     args:
+      chdir: /app
