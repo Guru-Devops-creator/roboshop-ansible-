@@ -3,4 +3,11 @@ ansible_password: DevOps321
 mongodb_host: mongodb.gurudevops.store 
 user_host: user.gurudevops.store 
 redis_host: redis.gurudevops.store 
+catalogue_host: catalogue.gurudevops.store 
+mysql_host: mysql.gurudevops.store
+rabbitmq_host: rabbitmq.gurudevops.store
+user_host: user.gurudevops.store
+cart_host: cart.gurudevops.store 
+shipping_host: shipping.gurudevops.store 
+payment_host: payment.gurudevops.store 
 
