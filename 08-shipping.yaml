@@ -11,6 +11,7 @@
        - maven
        - java-25-openjdk-devel
        - maven-openjdk25
+       - mysql 
       state: present 
 
   #  - name: find java25 path 
@@ -38,7 +39,7 @@
       shell: /sbin/nologin
       comment: roboshop system user 
 
-   - name: remve existing app directory
+   - name: remove existing app directory
      file:
       path: /app
       state: absent
@@ -78,3 +79,46 @@
      command: mvn clean package 
      args:
       chdir: /app
+
+   - name: move shiiping jar file 
+     command: mv target/shipping.jar shipping.jar # Need to ask why we mentioned target here 
+     args:
+      chdir : /app
+
+   - name: check cities data exist or not 
+     command: mysql -h "{{ mysql_host }}" -uroot -p{{ mysql_root_password }} -N -B -e "SELECT COUNT(*) FROM cities.cities;"
+     register: cities_count 
+     tags:
+      - mysql
+
+   - name: print cities count
+     debug:
+      msg: "{{ cities_count }}"
+     tags:
+      - mysql 
+      
+   - name: load data into mysql 
+     shell: mysql -h {{ mysql_host }} -uroot -p{{ mysql_root_password }} < /app/db/master-data.sql
+     when: cities_count.rc != 0 or cities_count.stdout | int == 0
+     tags:
+      - mysql 
+
+   - name: crate app user 
+     shell: mysql -h {{ mysql_host }} -uroot -p{{ mysql_root_password }} < /app/db/app-user.sql
+     tags:
+      - mysql 
+
+   - name: copy shipping service 
+     template: 
+      src: shipping.service.j2 
+      dest: /etc/systemd/system/shipping.service 
+
+   - name: daemon reload
+     systemd_service:
+      daemon_reload: true
+
+   -  name: start and enable cart
+      service:
+       name: shipping  
+       state: restarted
+       enabled: yes
