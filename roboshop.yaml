@@ -2,7 +2,7 @@
   hosts: local
   connection: local
   vars:
-   instances: ["mongodb", "redis","mysql","rabbitmq"]
+   instances: ["mongodb", "redis","mysql","rabbitmq","catalogue","user","cart","shipping","payment","frontend"]
    action: create 
    domain_name: gurudevops.store
    ami_id: ami-0055977a6e828a4f4
@@ -35,6 +35,17 @@
      loop: "{{ ec2_output.results }}"
      when: action == "create" 
 
+  -  name: create route53 records for frontend
+     amazon.aws.route53:
+      state: present
+      zone: "{{ domain_name }}"
+      record: "{{ domain_name }}"
+      type: A
+      ttl: 1
+      value: "{{ item.instances[0].public_ip_address }}"
+     loop: "{{ ec2_output.results }}"
+     when: action == "create" and item.item == "frontend"
+
    - name: delete r53 records 
      amazon.aws.route53:
        state: absent 
@@ -45,6 +56,17 @@
      loop: "{{ instances }}"
      when: action == "delete"
 
+   - name: delete r53 records for frontend
+     amazon.aws.route53:
+       state: absent 
+       zone: "{{ domain_name }}"
+       record: "{{ item }}.{{ domain_name }}"
+       ttl: 1
+       type: A
+     loop: "{{ instances }}"
+     when: action == "delete" and item.item == "frontend"
+ 
+ 
    - name: delete ec2 instances 
      amazon.aws.ec2_instance:
        state: absent 
@@ -52,5 +74,14 @@
        region: us-east-1
        wait: false 
      loop: "{{ instances }}"
-     when: action == "delete"
+     when: action == "delete" 
+    
+   - name: delete ec2 instances 
+     amazon.aws.ec2_instance:
+       state: absent 
+       name: "roboshop-{{ item }}"
+       region: us-east-1
+       wait: false 
+     loop: "{{ instances }}"
+     when: action == "delete" and item.item == "frontend"
     
