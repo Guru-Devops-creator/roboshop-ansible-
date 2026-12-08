@@ -83,5 +83,5 @@
        region: us-east-1
        wait: false 
      loop: "{{ instances }}"
-     when: action == "delete" and item.item == "frontend"
+     when: action == "delete"
     
