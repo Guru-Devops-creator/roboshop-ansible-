@@ -36,7 +36,7 @@
   -  name: download payment app code 
      get_url: 
        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/payment-v4.zip
-       dest: /tmp/user.zip
+       dest: /tmp/payment.zip
 
   -  name: unzip payment app code 
      unarchive:
