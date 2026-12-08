@@ -2,12 +2,12 @@
   hosts: payment
   become: yes
   tasks:
-   - name: install python 3.14 
-     dnf:
+   -  name: install python 3.14 
+      dnf:
       name:
        - python3.14 
        - python3.14-pip
-     state: present 
+      state: present 
  
    - name: Create system user 
      user:
