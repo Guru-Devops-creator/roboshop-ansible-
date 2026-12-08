@@ -22,7 +22,7 @@
       recurse: true
       hidden: true
       file_type: any
-      register: directory_contents
+     register: directory_contents
 
    - name: print directory content
      debug:
