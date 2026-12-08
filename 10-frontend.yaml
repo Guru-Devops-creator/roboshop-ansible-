@@ -16,16 +16,16 @@
       state: started 
       enabled: yes 
 
-   -  name: Find all contents inside the directory
-      ansible.builtin.find:
+   - name: Find all contents inside the directory
+     ansible.builtin.find:
       paths: /usr/share/nginx/html/
       recurse: true
       hidden: true
       file_type: any
       register: directory_contents
 
-   -  name: print directory content
-      debug:
+   - name: print directory content
+     debug:
        msg: "{{ directory_contents }}"
 
    - name: Delete the discovered contents
