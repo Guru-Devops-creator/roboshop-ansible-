@@ -45,3 +45,15 @@
        src: /tmp/frontend.zip
        dest: /usr/share/nginx/html/ 
        remote_src: yes 
+    
+   - name: copy roboshop config
+     template: 
+      src: frontend.conf.j2 
+      dest: /etc/nginx/default.d/roboshop.conf 
+
+  
+   - name: start and enable frontend
+     service:
+       name: frontend  
+       state: restarted
+       enabled: yes
