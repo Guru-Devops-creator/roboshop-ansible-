@@ -39,23 +39,23 @@
       path: /app
       state: absent
 
-   -  name: remove frontend zip
-      file:
+   - name: remove frontend zip
+     file:
       path: /tmp/frontend.zip
       state: absent 
      
-   -  name: create app directory if does not exist 
-      file:
+   - name: create app directory if does not exist 
+     file:
       name: /app
       state: directory
 
-   -  name: download payment app code 
-      get_url: 
+   - name: download payment app code 
+     get_url: 
        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
        dest: /tmp/frontend.zip
 
-   -  name: unzip frontend app code 
-      unarchive:
+   - name: unzip frontend app code 
+     unarchive:
        src: /tmp/frontend.zip
        dest: /app 
        remote_src: yes 
