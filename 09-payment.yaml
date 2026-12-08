@@ -18,8 +18,8 @@
       shell: /sbin/nologin
       comment: roboshop system user
 
-  -   name: remve existing app directory
-      file:
+  - name: remve existing app directory
+    file:
       path: /app
       state: absent
 
