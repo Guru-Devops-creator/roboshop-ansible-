@@ -35,8 +35,8 @@
      loop: "{{ ec2_output.results }}"
      when: action == "create" 
 
-   -  name: create route53 records for frontend
-      amazon.aws.route53:
+   - name: create route53 records for frontend
+     amazon.aws.route53:
       state: present
       zone: "{{ domain_name }}"
       record: "{{ domain_name }}"
